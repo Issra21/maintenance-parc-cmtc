@@ -1,6 +1,6 @@
 # Maintenance d'un parc informatique par une chaîne de Markov à temps continu
 
-Projet de Modélisation probabiliste (Master MRIR, FSG), sujet CMTC n°3.
+Projet de Modélisation probabiliste (Master MRIR, FSG).
 Binôme : Etienne Goudjanoussi · Issra Saidi.
 
 **Problématique.** Un parc de N machines est entretenu par c techniciens. Combien de techniciens, et quelle
@@ -18,20 +18,6 @@ taux de panne et de réparation ne sont connus qu'à travers un journal d'évén
 La loi stationnaire a une forme fermée (voir [la note de calcul](docs/note_de_calcul.md)).
 Extension préventive : états (saines, dégradées), environ N²/2 états, résolue par πQ = 0.
 
-## Organisation du dépôt
-
-| Module | Fichier | Contenu | Responsable |
-| --- | --- | --- | --- |
-| 1. Modèle | `cmtc/modele.py` | paramètres, taux, générateur Q | Etienne |
-| 2. Théorie | `cmtc/theorie.py` | π par trois méthodes, mesures, régime transitoire, écart spectral | Etienne |
-| 3. Simulation | `cmtc/simulation.py` | Gillespie écrit à la main, chauffe 5/γ₁, réplications, IC de Student et de Wilson, couverture | Issra |
-| 4. Apprentissage | `cmtc/journal.py`, `cmtc/estimation.py`, `cmtc/experiences.py` | format du journal, maximum de vraisemblance, intervalles (Etienne) ; journaux simulés, erreur selon T, couverture, robustesse (Issra) | Etienne + Issra |
-| 5. Décision | `cmtc/decision.py` | choix de c sous A ≥ A_min, extension préventive, trois politiques, front de Pareto, sensibilité, regret | Issra (formulation : Etienne) |
-| 6. Interface | `app/streamlit_app.py` | 5 onglets : Modèle, Théorie, Simulation, Apprentissage, Décision | Issra |
-
-Autres fichiers : `config.toml` (paramètres de référence), `scripts/generer_figures.py` (toutes les figures du
-rapport dans `figures/`), `tests/` (pytest).
-
 ## Utilisation
 
 ```bash
@@ -40,10 +26,6 @@ python -m pytest -q                      # 39 tests
 streamlit run app/streamlit_app.py       # l'application
 python scripts/generer_figures.py        # régénère figures/ (environ 20 s ; --rapide pour un essai)
 ```
-
-**Déploiement (Streamlit Community Cloud).** Sur share.streamlit.io, « New app », choisir ce dépôt, la branche
-`main` et le fichier `app/streamlit_app.py`. Le thème clair et l'absence de bouton « Deploy » sont réglés dans
-`.streamlit/config.toml`.
 
 ## Résultats principaux (paramètres de `config.toml` : N = 10, c = 2, λ = 0,1, μ = 1)
 
