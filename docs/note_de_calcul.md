@@ -1,5 +1,5 @@
 ---
-title: "Note de calcul — Maintenance d'un parc informatique (CMTC n°3)"
+title: "Note de calcul — Maintenance d'un parc informatique "
 subtitle: "Modèle mathématique, résolution analytique, estimation des taux"
 author: "Etienne — Master MRIR, FSG — Projet de Modélisation probabiliste"
 date: "28 novembre 2026"
