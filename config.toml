@@ -1,0 +1,28 @@
+# Paramètres de référence du projet (utilisés par l'application, le script des figures et les tests).
+# Unité de temps arbitraire (par exemple le jour). Les coûts sont hypothétiques.
+
+[parc]
+N = 10          # nombre de machines
+c = 2           # nombre de techniciens
+lam = 0.1       # taux de panne d'une machine en service
+mu = 1.0        # taux de réparation d'un technicien
+
+[preventif]
+alpha = 0.2     # saine -> dégradée
+beta = 0.2      # dégradée -> en panne (durée de vie moyenne 1/alpha + 1/beta = 10 = 1/lam)
+nu_max = 2.0    # intensité maximale de maintenance préventive étudiée
+nu_pas = 0.1
+
+[couts]
+c_tech = 50.0   # par technicien et par unité de temps
+c_arret = 100.0 # par machine en panne et par unité de temps
+c_prev = 5.0    # par intervention préventive
+
+[decision]
+A_min = 0.85    # disponibilité minimale exigée
+
+[simulation]
+graine = 2026
+R = 30          # réplications par estimation
+duree = 500.0   # durée simulée après la chauffe
+n_campagnes = 1000

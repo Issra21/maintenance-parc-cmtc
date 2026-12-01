@@ -1,0 +1,9 @@
+[theme]
+base = "light"
+primaryColor = "#1f6feb"
+
+[client]
+toolbarMode = "viewer"   # masque le bouton « Deploy »
+
+[server]
+headless = true
